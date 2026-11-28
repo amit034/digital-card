@@ -1,5 +1,5 @@
 // Service Worker for PWA
-const CACHE_NAME = 'digital-card-v1'
+const CACHE_NAME = 'digital-card-v2'
 const urlsToCache = [
   '/',
   '/index.html',
@@ -43,6 +43,28 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
+  // Pages: go to the network first so a new deploy shows up right away.
+  // The cache is only used when the visitor is offline.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          const responseToCache = response.clone()
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache)
+          })
+          return response
+        })
+        .catch(() => {
+          return caches.match(event.request).then((cached) => {
+            return cached || caches.match('/index.html')
+          })
+        })
+    )
+    return
+  }
+
+  // Other files (hashed JS/CSS/images) can stay cache-first.
   event.respondWith(
     caches.match(event.request)
       .then((response) => {
