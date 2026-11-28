@@ -7,11 +7,13 @@
 
 import yaelAmor from './yael-amor'
 import eyalFlashen from './eyal-flashen'
+import batElSne from './bat-el-sne'
 
 // Register all cards by their slug
 const cards = {
   'yael-amor': yaelAmor,
   'eyal-flashen': eyalFlashen,
+  'bat-el-sne': batElSne,
 }
 
 // Get card by slug
