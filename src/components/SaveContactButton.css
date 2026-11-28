@@ -2,8 +2,13 @@
 .dc-cta {
   position: absolute;
   left: 0;
-  top: 280px;
+  top: 268px;
   z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  direction: ltr;
+  gap: 8px;
   animation: fadeInLeft 0.6s ease-out 0.4s both;
 }
 
@@ -18,6 +23,7 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  direction: rtl;
   border: none;
   color: white;
   transition: var(--transition-normal);
@@ -62,7 +68,7 @@
 
 @media (max-width: 480px) {
   .dc-cta {
-    top: 280px;
+    top: 268px;
   }
   
   .dc-cta__button {

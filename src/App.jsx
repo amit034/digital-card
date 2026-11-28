@@ -30,7 +30,12 @@ function CardView({ cardData }) {
     <div className="dc-app">
       <article className="dc-card">
         <BannerSection heroImage={cardData.heroImage} />
-        <SaveContactButton contact={cardData} />
+        <SaveContactButton
+          contact={cardData}
+          onLeaveDetails={() => {
+            document.getElementById('leave-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }}
+        />
         <NameSection name={cardData.name} title={cardData.title} />
         <ProfileSection profileImage={cardData.profileImage} />
         
@@ -50,9 +55,10 @@ function CardView({ cardData }) {
             title={cardData.sectionTitles.address}
             buttonLabel={cardData.buttons.wazeNavigate}
           />
-          {cardData.googleScriptUrl && (
-            <ContactUsSection googleScriptUrl={cardData.googleScriptUrl} />
-          )}
+          <ContactUsSection
+            accessKey={cardData.web3formsAccessKey || import.meta.env.VITE_WEB3FORMS_ACCESS_KEY}
+            cardName={cardData.name}
+          />
         </main>
 
         <FooterSection 

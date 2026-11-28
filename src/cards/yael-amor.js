@@ -29,9 +29,10 @@ const cardData = {
   website: 'https://delta-ins.co.il',
   whatsapp: '9720528238675',
   
-  // ===== GOOGLE SHEETS INTEGRATION =====
-  // Uncomment and add your Google Apps Script URL after setting up (see GOOGLE_SHEETS_SETUP.md)
-  // googleScriptUrl: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec',
+  // ===== LEAD FORM (Web3Forms) =====
+  // Free key: https://web3forms.com — create it with this card's email (yaela@delta-ins.co.il)
+  // so new leads are emailed to that inbox. The key is public by design.
+  web3formsAccessKey: 'ec327ddc-9eea-4ee7-80b1-b57341867fcb',
   
   // ===== IMAGES =====
   profileImage: `${PROFILE_PATH}/profile.png`,
@@ -108,6 +109,7 @@ const cardData = {
     website: 'לאתר',
     navigate: 'מפה',
     saveContact: 'הוספה לאנשי קשר',
+    leaveDetails: 'השאר פרטים',
     share: 'שתפו',
     wazeNavigate: 'פתח ב-Waze'
   }

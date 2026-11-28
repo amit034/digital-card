@@ -1,6 +1,6 @@
 import './SaveContactButton.css'
 
-function SaveContactButton({ contact }) {
+function SaveContactButton({ contact, onLeaveDetails }) {
   const downloadVCard = () => {
     const vcard = `BEGIN:VCARD
 VERSION:3.0
@@ -24,6 +24,7 @@ END:VCARD`
   }
 
   const text = contact.buttons?.saveContact || 'שמירת איש קשר'
+  const leaveDetailsText = contact.buttons?.leaveDetails || 'השאר פרטים'
 
   return (
     <div className="dc-cta">
@@ -39,6 +40,20 @@ END:VCARD`
           <span className="dc-cta__label">{text}</span>
         </span>
       </button>
+      {onLeaveDetails && (
+        <button
+          type="button"
+          className="dc-cta__button"
+          onClick={onLeaveDetails}
+          aria-label={leaveDetailsText}
+        >
+          <span className="dc-cta__shine" aria-hidden="true"></span>
+          <span className="dc-cta__inner">
+            <i className="fas fa-pen" aria-hidden="true"></i>
+            <span className="dc-cta__label">{leaveDetailsText}</span>
+          </span>
+        </button>
+      )}
     </div>
   )
 }
