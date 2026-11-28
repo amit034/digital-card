@@ -32,7 +32,7 @@ const cardData = {
   // ===== LEAD FORM (Web3Forms) =====
   // Free key: https://web3forms.com — create it with this card's email (yaela@delta-ins.co.il)
   // so new leads are emailed to that inbox. The key is public by design.
-  web3formsAccessKey: 'w3f_043fbb2782e9921d41327afa75c187033768139230a33fc3',
+  web3formsAccessKey: 'c79fec24-f3a2-4e3c-8c70-fa55d3aa194b',
   
   // ===== IMAGES =====
   profileImage: `${PROFILE_PATH}/profile.png`,
